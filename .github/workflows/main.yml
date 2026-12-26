@@ -1,0 +1,32 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Inno Setup 6
+        run: choco install innosetup -y
+
+      - name: Build EuroNav-Windows-Setup.exe
+        shell: pwsh
+        run: ./build-installer.ps1
+
+      - name: Upload Windows Installer (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: EuroNav-Windows-Setup-exe
+          path: |
+            dist/EuroNav-Windows-Setup.exe
+            publish/win-x64/EuroNav.WindowsBridge.exe
