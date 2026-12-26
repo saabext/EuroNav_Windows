@@ -9,7 +9,7 @@ namespace EuroNav.WindowsBridge;
 /// </summary>
 public sealed class ScsSharedMemoryReader : IDisposable
 {
-    private const string SharedMemoryName = "Local\SCSTelemetry";
+    private const string SharedMemoryName = "Local\\SCSTelemetry";
     private const int BufferSize = 32 * 1024;
     private readonly byte[] _buffer = new byte[BufferSize];
     private MemoryMappedFile? _mmf;
