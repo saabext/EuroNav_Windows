@@ -8,6 +8,7 @@ public sealed class TelemetryFrameDto
     [JsonPropertyName("source")] public string Source { get; set; } = "lan-websocket";
     [JsonPropertyName("gamePaused")] public bool GamePaused { get; set; }
     [JsonPropertyName("truck")] public TruckDto Truck { get; set; } = new();
+    [JsonPropertyName("trailer")] public TrailerDto Trailer { get; set; } = new();
     [JsonPropertyName("job")] public JobDto Job { get; set; } = new();
     [JsonPropertyName("driver")] public DriverDto Driver { get; set; } = new();
     [JsonPropertyName("navigation")] public NavigationDto Navigation { get; set; } = new();
@@ -28,6 +29,7 @@ public sealed class TruckDto
     [JsonPropertyName("fuelLiters")] public double FuelLiters { get; set; }
     [JsonPropertyName("fuelCapacityLiters")] public double FuelCapacityLiters { get; set; } = 800;
     [JsonPropertyName("fuelAvgConsumptionLPer100Km")] public double FuelAvgConsumptionLPer100Km { get; set; } = 32;
+    [JsonPropertyName("fuelRangeKm")] public double FuelRangeKm { get; set; }
     [JsonPropertyName("adblueLiters")] public double AdblueLiters { get; set; }
     [JsonPropertyName("adblueCapacityLiters")] public double AdblueCapacityLiters { get; set; } = 90;
     [JsonPropertyName("airPressurePsi")] public double AirPressurePsi { get; set; }
@@ -46,7 +48,9 @@ public sealed class TruckDto
     [JsonPropertyName("lightsHazard")] public bool LightsHazard { get; set; }
     [JsonPropertyName("brand")] public string Brand { get; set; } = "Scania";
     [JsonPropertyName("model")] public string Model { get; set; } = "S730";
+    [JsonPropertyName("damagePercent")] public double DamagePercent { get; set; }
     [JsonPropertyName("wear")] public WearDto Wear { get; set; } = new();
+    [JsonPropertyName("warnings")] public TruckWarningsDto Warnings { get; set; } = new();
 }
 
 public sealed class WearDto
@@ -58,16 +62,43 @@ public sealed class WearDto
     [JsonPropertyName("wheels")] public double Wheels { get; set; }
 }
 
+public sealed class TruckWarningsDto
+{
+    [JsonPropertyName("fuelWarning")] public bool FuelWarning { get; set; }
+    [JsonPropertyName("adblueWarning")] public bool AdblueWarning { get; set; }
+    [JsonPropertyName("airPressureWarning")] public bool AirPressureWarning { get; set; }
+    [JsonPropertyName("airPressureEmergency")] public bool AirPressureEmergency { get; set; }
+    [JsonPropertyName("oilPressureWarning")] public bool OilPressureWarning { get; set; }
+    [JsonPropertyName("waterTemperatureWarning")] public bool WaterTemperatureWarning { get; set; }
+    [JsonPropertyName("batteryVoltageWarning")] public bool BatteryVoltageWarning { get; set; }
+}
+
+public sealed class TrailerDto
+{
+    [JsonPropertyName("attached")] public bool Attached { get; set; }
+    [JsonPropertyName("damagePercent")] public double DamagePercent { get; set; }
+    [JsonPropertyName("chassisDamage")] public double ChassisDamage { get; set; }
+    [JsonPropertyName("bodyDamage")] public double BodyDamage { get; set; }
+    [JsonPropertyName("wheelsDamage")] public double WheelsDamage { get; set; }
+    [JsonPropertyName("cargoDamage")] public double CargoDamage { get; set; }
+}
+
 public sealed class JobDto
 {
+    [JsonPropertyName("onJob")] public bool OnJob { get; set; }
     [JsonPropertyName("active")] public bool Active { get; set; }
+    [JsonPropertyName("cargo")] public string Cargo { get; set; } = string.Empty;
     [JsonPropertyName("cargoName")] public string CargoName { get; set; } = string.Empty;
+    [JsonPropertyName("cargoMass")] public double CargoMassKg { get; set; }
     [JsonPropertyName("cargoMassTonnes")] public double CargoMassTonnes { get; set; }
     [JsonPropertyName("sourceCity")] public string SourceCity { get; set; } = string.Empty;
     [JsonPropertyName("sourceCompany")] public string SourceCompany { get; set; } = string.Empty;
     [JsonPropertyName("destinationCity")] public string DestinationCity { get; set; } = string.Empty;
     [JsonPropertyName("destinationCompany")] public string DestinationCompany { get; set; } = string.Empty;
+    [JsonPropertyName("income")] public long Income { get; set; }
     [JsonPropertyName("incomeEur")] public long IncomeEur { get; set; }
+    [JsonPropertyName("jobDeadlineTime")] public uint JobDeadlineTime { get; set; }
+    [JsonPropertyName("remainingDeliveryTime")] public double RemainingDeliveryTime { get; set; }
     [JsonPropertyName("remainingDeliveryMinutes")] public double RemainingDeliveryMinutes { get; set; }
     [JsonPropertyName("cargoDamage")] public double CargoDamage { get; set; }
 }
@@ -81,6 +112,9 @@ public sealed class DriverDto
 
 public sealed class NavigationDto
 {
+    [JsonPropertyName("navigationDistance")] public double NavigationDistance { get; set; }
+    [JsonPropertyName("navigationTime")] public double NavigationTime { get; set; }
+    [JsonPropertyName("navigationSpeedLimit")] public double NavigationSpeedLimit { get; set; }
     [JsonPropertyName("distanceRemainingMeters")] public double DistanceRemainingMeters { get; set; }
     [JsonPropertyName("timeRemainingSeconds")] public double TimeRemainingSeconds { get; set; }
 }
