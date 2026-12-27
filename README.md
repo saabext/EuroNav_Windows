@@ -15,3 +15,7 @@ Produces a standalone Windows installer (**EuroNav-Windows-Setup.exe**) that ins
 ## ETS2 Plugin Prerequisite
 Place `scs-telemetry.dll` (from RenCloud's `scs-sdk-plugin`) inside:
 `C:\Program Files (x86)\Steam\steamapps\common\Euro Truck Simulator 2\bin\win_x64\plugins\`
+
+## Offline ts-map Tiles & POI Data
+Copy your `ts-map` export folder as `tiles\` next to `EuroNav.WindowsBridge.exe` (containing `Tiles\{z}\{x}\{y}.png`, `TileMapInfo.json`, `Cities.json`, and `Overlays.json`).
+The bridge automatically serves `http://<PC-IP>:25555/tiles/` with CORS enabled on the same port as live telemetry.
